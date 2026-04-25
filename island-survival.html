@@ -531,6 +531,123 @@
             background: linear-gradient(90deg, #34495e, #2c3e50);
         }
         
+        /* 帮助按钮样式 */
+        .help-btn {
+            padding: 8px 15px;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.8) 0%, rgba(41, 128, 185, 0.8) 100%);
+            border: 2px solid rgba(52, 152, 219, 0.5);
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+        }
+        
+        .help-btn:hover {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 1) 0%, rgba(41, 128, 185, 1) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.5);
+        }
+        
+        .help-btn-icon {
+            font-size: 18px;
+        }
+        
+        /* 帮助弹窗样式 */
+        .help-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+            padding: 20px;
+        }
+        
+        .help-modal.show {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .help-modal-content {
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.98) 0%, rgba(52, 73, 94, 0.98) 100%);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 700px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .help-modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(231, 76, 60, 0.8);
+            border: none;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .help-modal-close:hover {
+            background: rgba(231, 76, 60, 1);
+            transform: rotate(90deg);
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.5);
+        }
+        
+        .help-modal-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #f39c12;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(243, 156, 18, 0.3);
+            padding-right: 40px;
+        }
+        
+        .help-modal .instructions {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 0;
+            max-width: none;
+        }
+        
+        .help-modal .instructions h3 {
+            margin-top: 0;
+        }
+        
         @media (max-width: 900px) {
             .top-panel {
                 flex-wrap: wrap;
@@ -599,6 +716,10 @@
                     <span class="day-icon" id="day-icon">☀️</span>
                     <span id="day-text">第 1 天</span>
                 </div>
+                <button class="help-btn" id="help-btn" title="查看游戏说明">
+                    <span class="help-btn-icon">❓</span>
+                    <span>帮助</span>
+                </button>
             </div>
         </div>
         
@@ -680,6 +801,70 @@
                 <span class="building-icon">📦</span>
                 <span class="building-name">仓库</span>
                 <span class="building-cost">🪵30 🪨15</span>
+            </div>
+        </div>
+        
+        <!-- 帮助弹窗 -->
+        <div class="help-modal" id="help-modal">
+            <div class="help-modal-content">
+                <button class="help-modal-close" id="help-modal-close" title="关闭帮助">×</button>
+                <h2 class="help-modal-title">📖 游戏说明</h2>
+                <div class="instructions">
+                    <h3>🎯 游戏目标</h3>
+                    <p>在荒岛上生存尽可能多的天数！通过收集资源、建造建筑、抵御夜晚的怪物来存活。</p>
+                    
+                    <h3>☀️ 白天活动</h3>
+                    <p>
+                        <strong>收集资源：</strong>点击地图上的树木（🌳）获取木材，点击石头（🪨）获取石头，点击浆果丛（🍇）获取食物。<br><br>
+                        <strong>建造建筑：</strong>点击底部的建筑按钮选择建筑类型，然后在草地上点击放置建筑。<br><br>
+                        <strong>升级建筑：</strong>点击已建造的建筑可以进行升级，提升建筑效果。
+                    </p>
+                    
+                    <h3>🌙 夜晚防守</h3>
+                    <p>
+                        夜晚时怪物会从四面八方袭来！确保你有足够的防御塔来保护自己和建筑。<br><br>
+                        <strong>怪物类型：</strong><br>
+                        • 🔴 基础怪物 - 生命值较高，移动速度一般<br>
+                        • 🟠 快速怪物 - 生命值较低，但移动速度很快<br>
+                        • 🟣 坦克怪物 - 生命值很高，但移动速度较慢（第5天开始出现）
+                    </p>
+                    
+                    <h3>🏗️ 建筑介绍</h3>
+                    <div class="building-list">
+                        <div class="building-item">
+                            <span class="building-item-icon">🏠</span>
+                            <span class="building-item-text"><strong>房屋</strong> - 玩家在附近时每5秒恢复生命值</span>
+                        </div>
+                        <div class="building-item">
+                            <span class="building-item-icon">🗼</span>
+                            <span class="building-item-text"><strong>防御塔</strong> - 自动攻击120像素范围内的怪物</span>
+                        </div>
+                        <div class="building-item">
+                            <span class="building-item-icon">🌾</span>
+                            <span class="building-item-text"><strong>农场</strong> - 每20秒自动产生食物</span>
+                        </div>
+                        <div class="building-item">
+                            <span class="building-item-icon">📦</span>
+                            <span class="building-item-text"><strong>仓库</strong> - 增加50点资源存储上限</span>
+                        </div>
+                    </div>
+                    
+                    <h3>⌨️ 操作说明</h3>
+                    <p>
+                        <strong>鼠标左键：</strong>收集资源、放置建筑、升级建筑、移动玩家<br><br>
+                        <strong>ESC键：</strong>取消当前选中的建筑类型<br><br>
+                        <strong>❓ 帮助按钮：</strong>随时查看此游戏说明
+                    </p>
+                    
+                    <h3>💡 游戏策略</h3>
+                    <p>
+                        1. <strong>前期发展：</strong>白天优先收集资源，建造1-2个农场确保食物供应<br><br>
+                        2. <strong>防御准备：</strong>在夜晚来临前至少建造1个防御塔<br><br>
+                        3. <strong>资源管理：</strong>合理分配资源，优先保证食物和防御<br><br>
+                        4. <strong>建筑升级：</strong>升级防御塔和房屋可以大大提升生存能力<br><br>
+                        5. <strong>基地布局：</strong>将建筑集中布置，便于防御塔覆盖保护
+                    </p>
+                </div>
             </div>
         </div>
     </div>
@@ -2293,6 +2478,35 @@
                 // 按ESC取消建筑选中
                 game.selectedBuilding = null;
                 updateUI();
+            }
+        });
+        
+        // 帮助弹窗功能
+        function showHelpModal() {
+            document.getElementById('help-modal').classList.add('show');
+        }
+        
+        function hideHelpModal() {
+            document.getElementById('help-modal').classList.remove('show');
+        }
+        
+        // 帮助按钮点击事件
+        document.getElementById('help-btn').addEventListener('click', showHelpModal);
+        
+        // 关闭按钮点击事件
+        document.getElementById('help-modal-close').addEventListener('click', hideHelpModal);
+        
+        // 点击弹窗外部关闭
+        document.getElementById('help-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'help-modal') {
+                hideHelpModal();
+            }
+        });
+        
+        // ESC键关闭弹窗
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                hideHelpModal();
             }
         });
         
